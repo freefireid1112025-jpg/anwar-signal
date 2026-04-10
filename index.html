@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Anwar Signal Pro</title>
+</head>
+<body style="background:black;color:white;text-align:center;">
+
+<h1>📊 Live Signal</h1>
+<h2 id="signal">WAIT...</h2>
+
+<h3>🔐 Admin</h3>
+<input type="password" id="pass" placeholder="Password">
+<br><br>
+<button onclick="updateSignal('BUY')">BUY</button>
+<button onclick="updateSignal('SELL')">SELL</button>
+
+<script>
+let currentSignal = "WAIT";
+let password = "123456";
+
+function updateSignal(type){
+  let pass = document.getElementById("pass").value;
+
+  if(pass == password){
+    currentSignal = type;
+    document.getElementById("signal").innerText = type;
+    alert("Updated ✅");
+  } else {
+    alert("Wrong Password ❌");
+  }
+}
+</script>
+
+</body>
+</html>
